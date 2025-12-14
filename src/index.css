@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* Lucid Twilight - Design System */
+@theme {
+  /* Deep indigo backgrounds */
+  --color-twilight-900: #0d0d1a;
+  --color-twilight-800: #1a1a2e;
+  --color-twilight-700: #16213e;
+  --color-twilight-600: #1f2b47;
+
+  /* Soft lavender */
+  --color-lavender-100: #f0ebf8;
+  --color-lavender-200: #e0d7f5;
+  --color-lavender-300: #c9bae8;
+  --color-lavender-400: #b8a9c9;
+
+  /* Muted teal */
+  --color-teal-700: #2d4a53;
+  --color-teal-600: #3d5a63;
+  --color-teal-500: #5c8a8a;
+  --color-teal-400: #7aa3a3;
+
+  /* Warm amber accents */
+  --color-amber-400: #e8c39e;
+  --color-amber-500: #d4a574;
+  --color-amber-600: #c08a50;
+
+  /* Cream text */
+  --color-cream-100: #f5f0e8;
+  --color-cream-200: #e8e0d4;
+  --color-cream-300: #d4c9b8;
+
+  /* Semantic colors */
+  --color-background: var(--color-twilight-900);
+  --color-surface: var(--color-twilight-800);
+  --color-surface-elevated: var(--color-twilight-700);
+  --color-text-primary: var(--color-cream-100);
+  --color-text-secondary: var(--color-lavender-300);
+  --color-text-muted: var(--color-lavender-400);
+  --color-accent: var(--color-amber-500);
+  --color-accent-soft: var(--color-amber-400);
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Spacing */
+  --spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Base styles */
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Mobile viewport fix */
+@supports (height: 100dvh) {
+  body, #root {
+    min-height: 100dvh;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove tap highlight on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-twilight-800);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-twilight-600);
+  border-radius: 3px;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-amber-500);
+  outline-offset: 2px;
+}
+
+/* Utility for text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-cream-100), var(--color-lavender-200));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animations */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Breathing animation for loading */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.animate-breathe-delayed {
+  animation: breathe 3s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+/* Fade in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out 0.3s both;
+}
+
+/* Safe area padding utility */
+.pb-safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
